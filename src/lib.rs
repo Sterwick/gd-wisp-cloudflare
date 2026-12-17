@@ -129,3 +129,4 @@ async fn main(req: Request, env: Env, _ctx: Context) -> Result<Response> {
 
 	Response::from_websocket(pair.client)
 }
+

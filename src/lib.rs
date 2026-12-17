@@ -78,12 +78,19 @@ async fn ws_handler(ws: WebSocket, env: Env) -> Result<()> {
 			continue;
 		}
 		if let Some(ref regex) = allowed_host_regex {
-			if !regex.is_match(&packet.host) {
-				stream
-					.close(CloseReason::ServerStreamBlockedAddress)
-					.await
-					.map_err(to_worker)?;
-			}
+    		if !regex.is_match(&packet.host) {
+        		stream
+            		.close(CloseReason::ServerStreamBlockedAddress)
+            		.await
+            		.map_err(to_worker)?;
+        		continue;
+    		}
+		} else {
+		    stream
+		        .close(CloseReason::ServerStreamBlockedAddress)
+        		.await
+		        .map_err(to_worker)?;
+		    continue;
 		}
 		locked.push(stream_ident.clone());
 		drop(locked);

@@ -7,3 +7,4 @@ command = 'curl --proto "=https" --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- 
 
 [env.dev]
 build = { command = "cargo install -q worker-build && worker-build --dev" }
+
